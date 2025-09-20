@@ -1,0 +1,28 @@
+.model-popup {
+  position: fixed; /* fixed so it overlays the screen properly */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+aside {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh; /* full viewport height */
+  width: 18rem; /* 72 */
+  z-index: 50;
+}
+
+main {
+  margin-left: 18rem; /* leave space for sidebar */
+  min-height: 100vh;
+  z-index: 10;
+  position: relative;
+}

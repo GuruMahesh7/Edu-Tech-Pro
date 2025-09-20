@@ -1,160 +1,218 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   FaHome,
   FaBook,
-  FaBookmark,
   FaComments,
+  FaTasks,
+  FaCalendarAlt,
+  FaUserTie,
+  FaUserCircle,
   FaSignOutAlt,
 } from "react-icons/fa";
-import { FiPlay } from "react-icons/fi";
 import { NavLink, useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
 
-export default function Dashboard() {
+export default function DashHome() {
   const navigate = useNavigate();
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   const handleLogout = () => {
-    // Remove JWT cookie
     Cookies.remove("jwt_token");
-
-    // Redirect to sign-in page
     navigate("/signin");
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex min-h-screen bg-gray-50">
       {/* Sidebar */}
-      <aside className="w-77 bg-[#0f172a] text-white flex flex-col">
-        <div className="p-6 text-center text-lg font-bold border-b border-gray-700">
-          Mentorify
+      <aside className="w-72 bg-white shadow-lg flex flex-col relative">
+        <div className="p-6 text-center text-xl font-bold border-b border-gray-200">
+          EduPortal
         </div>
-        <nav className="flex-1 p-4 space-y-3">
+
+        {/* Sidebar Nav */}
+        <nav className="flex-1 p-4 space-y-4">
           <NavLink
             to="/dashboard"
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg ${
-                isActive ? "bg-purple-700" : "hover:bg-gray-800"
+              `flex items-center gap-3 px-4 py-2 rounded-lg ${
+                isActive
+                  ? "bg-blue-500 text-white"
+                  : "text-gray-700 hover:bg-gray-100"
               }`
             }
           >
-            <FaHome /> Home
+            <FaHome /> Dashboard
           </NavLink>
-
           <NavLink
             to="/assessment"
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg ${
-                isActive ? "bg-purple-700" : "hover:bg-gray-800"
+              `flex items-center gap-3 px-4 py-2 rounded-lg ${
+                isActive
+                  ? "bg-blue-500 text-white"
+                  : "text-gray-700 hover:bg-gray-100"
               }`
             }
           >
-            <FaBook /> Assessment
+            <FaBook /> Assessments
           </NavLink>
-
           <NavLink
             to="/analytics"
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg ${
-                isActive ? "bg-purple-700" : "hover:bg-gray-800"
+              `flex items-center gap-3 px-4 py-2 rounded-lg ${
+                isActive
+                  ? "bg-blue-500 text-white"
+                  : "text-gray-700 hover:bg-gray-100"
               }`
             }
           >
-            <FaComments /> Analytics
+            <FaTasks /> Analytics
           </NavLink>
-
           <NavLink
             to="/reports"
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg ${
-                isActive ? "bg-purple-700" : "hover:bg-gray-800"
+              `flex items-center gap-3 px-4 py-2 rounded-lg ${
+                isActive
+                  ? "bg-blue-500 text-white"
+                  : "text-gray-700 hover:bg-gray-100"
               }`
             }
           >
-            <FaBookmark /> Report
+            <FaCalendarAlt /> Report
           </NavLink>
-
           <NavLink
             to="/sessions"
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg ${
-                isActive ? "bg-purple-700" : "hover:bg-gray-800"
+              `flex items-center gap-3 px-4 py-2 rounded-lg ${
+                isActive
+                  ? "bg-blue-500 text-white"
+                  : "text-gray-700 hover:bg-gray-100"
               }`
             }
           >
-            <FiPlay /> 1:1 Sessions
+            <FaComments /> 1:1 Sessions
           </NavLink>
-
-          {/* Logout */}
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-3 px-3 py-2 w-full text-left rounded-lg hover:bg-red-600 mt-4"
-          >
-            <FaSignOutAlt /> Logout
-          </button>
         </nav>
+
+        {/* Profile Section */}
+        <div
+          className="p-6 border-t border-gray-200 flex items-center gap-3 relative cursor-pointer"
+          onMouseEnter={() => setIsProfileOpen(true)}
+          onMouseLeave={() => setIsProfileOpen(false)}
+        >
+          <FaUserTie className="text-2xl text-gray-500" />
+          <div>
+            <p className="font-semibold">Guru Mahesh</p>
+            <p className="text-sm text-gray-400">Student</p>
+          </div>
+
+          {/* Hover Popup */}
+          {isProfileOpen && (
+            <div className="absolute left-full bottom-[10px] ml-2 w-56 bg-white shadow-lg rounded-lg border border-gray-200 z-50">
+              <ul className="flex flex-col py-2">
+                <li className="px-4 py-2 hover:bg-gray-100 flex items-center gap-2 cursor-pointer">
+                  <FaUserCircle /> Profile
+                </li>
+                <li
+                  onClick={handleLogout}
+                  className="px-4 py-2 hover:bg-gray-100 flex items-center gap-2 cursor-pointer text-red-500"
+                >
+                  <FaSignOutAlt /> Log Out
+                </li>
+              </ul>
+            </div>
+          )}
+        </div>
       </aside>
 
       {/* Main Content */}
       <main className="flex-1 p-6">
-        <h2 className="text-2xl font-bold mb-4">Your Progress</h2>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="p-4 bg-white shadow rounded-lg border">
-            <p className="text-xs font-semibold">Stream finder</p>
-          </div>
-          <div className="p-4 bg-white shadow rounded-lg border">
-            <p className="text-xs font-semibold">Career Finder (p)</p>
-          </div>
-          <div className="p-4 bg-white shadow rounded-lg border">
-            <p className="text-xs font-semibold">Strength Finder</p>
-          </div>
-          <div className="p-4 bg-white shadow rounded-lg border">
-            <p className="text-xs font-semibold">Personality Analysis</p>
-          </div>
-        </div>
-
-        <div className="flex justify-center mt-8">
-          <img
-            src="https://i.pinimg.com/736x/15/b2/e2/15b2e27ffb437ac1eaadac0418262b08.jpg"
-            alt="Illustration"
-            className="w-2/3 md:w-1/2"
-          />
-        </div>
+        {" "}
+        {/* Welcome Banner */}{" "}
+        <div className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-xl p-6 mb-6 shadow-lg">
+          {" "}
+          <h2 className="text-3xl font-bold mb-2">
+            Good Morning, Guru! ☀️
+          </h2>{" "}
+          <p className="text-sm">
+            {" "}
+            Here’s a quick overview of your learning progress and upcoming
+            tasks.{" "}
+          </p>{" "}
+        </div>{" "}
+        {/* Stats Cards */}{" "}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          {" "}
+          <div className="p-6 bg-white rounded-lg shadow">
+            {" "}
+            <h3 className="text-lg font-semibold mb-2">
+              Courses Enrolled
+            </h3>{" "}
+            <p className="text-2xl font-bold text-blue-500">5</p>{" "}
+          </div>{" "}
+          <div className="p-6 bg-white rounded-lg shadow">
+            {" "}
+            <h3 className="text-lg font-semibold mb-2">
+              Assignments Pending
+            </h3>{" "}
+            <p className="text-2xl font-bold text-red-500">3</p>{" "}
+          </div>{" "}
+          <div className="p-6 bg-white rounded-lg shadow">
+            {" "}
+            <h3 className="text-lg font-semibold mb-2">
+              Upcoming Sessions
+            </h3>{" "}
+            <p className="text-2xl font-bold text-green-500">2</p>{" "}
+          </div>{" "}
+        </div>{" "}
+        {/* Upcoming Sessions */}{" "}
+        <h3 className="text-xl font-bold mb-4">Upcoming Sessions 🎯</h3>{" "}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          {" "}
+          <div className="p-6 bg-white rounded-lg shadow border">
+            {" "}
+            <p className="text-sm text-gray-600">Topic: AI Basics</p>{" "}
+            <p className="text-sm text-gray-600">Date: 25th Sept, 2025</p>{" "}
+            <p className="text-sm text-gray-600">Mentor: John Doe</p>{" "}
+            <button className="mt-3 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+              {" "}
+              Join →{" "}
+            </button>{" "}
+          </div>{" "}
+          <div className="p-6 bg-white rounded-lg shadow border">
+            {" "}
+            <p className="text-sm text-gray-600">Topic: Resume Building</p>{" "}
+            <p className="text-sm text-gray-600">Date: 27th Sept, 2025</p>{" "}
+            <p className="text-sm text-gray-600">Mentor: Sarah Lee</p>{" "}
+            <button className="mt-3 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+              {" "}
+              Join →{" "}
+            </button>{" "}
+          </div>{" "}
+        </div>{" "}
+        {/* Recent Assignments */}{" "}
+        <h3 className="text-xl font-bold mb-4">Recent Assignments 📝</h3>{" "}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {" "}
+          <div className="p-6 bg-white rounded-lg shadow border">
+            {" "}
+            <h4 className="font-semibold">React Project</h4>{" "}
+            <p className="text-sm text-gray-500">Due: 22nd Sept</p>{" "}
+            <p className="text-sm text-gray-500">Status: Pending</p>{" "}
+          </div>{" "}
+          <div className="p-6 bg-white rounded-lg shadow border">
+            {" "}
+            <h4 className="font-semibold">Python Assignment</h4>{" "}
+            <p className="text-sm text-gray-500">Due: 20th Sept</p>{" "}
+            <p className="text-sm text-gray-500">Status: Completed</p>{" "}
+          </div>{" "}
+          <div className="p-6 bg-white rounded-lg shadow border">
+            {" "}
+            <h4 className="font-semibold">Data Structures Quiz</h4>{" "}
+            <p className="text-sm text-gray-500">Due: 23rd Sept</p>{" "}
+            <p className="text-sm text-gray-500">Status: Pending</p>{" "}
+          </div>{" "}
+        </div>{" "}
       </main>
-
-      {/* Right Panel */}
-      <aside className="w-80 bg-white border-l p-6">
-        <div className="flex items-center gap-4 mb-6">
-          <img
-            src="https://i.pinimg.com/736x/76/f3/f3/76f3f3007969fd3b6db21c744e1ef289.jpg"
-            alt="Profile"
-            className="w-14 h-14 rounded-full"
-          />
-          <div>
-            <p className="font-semibold">Guru Mahesh</p>
-            <p className="text-sm text-gray-500">Aspiring Tech Professional</p>
-          </div>
-        </div>
-
-        <div className="p-4 bg-gray-50 rounded-lg mb-6 shadow">
-          <h3 className="font-bold">Events</h3>
-          <p className="text-sm text-gray-600">Challenges, podcasts & more</p>
-          <a
-            href="#"
-            className="text-purple-600 text-sm font-medium mt-2 inline-block"
-          >
-            View →
-          </a>
-        </div>
-
-        <div className="p-4 bg-gray-50 rounded-lg shadow">
-          <h3 className="font-bold">Ongoing Tracks</h3>
-          <div className="mt-3 p-3 bg-gradient-to-r from-blue-400 to-purple-400 rounded-lg text-white">
-            <p className="font-semibold">Introduction Sessions</p>
-            <p className="text-xs">Learning: Up to Date</p>
-            <p className="text-xs">Practice: 20 Left</p>
-          </div>
-        </div>
-      </aside>
     </div>
   );
 }

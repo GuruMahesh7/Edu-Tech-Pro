@@ -3,8 +3,11 @@ import Footer from "./footer";
 import Contact from "./contact";
 import Services from "./services";
 import About from "./about";
+import Cookies from "js-cookie";
 
 export default function Home() {
+  const token = Cookies.get("jwt_token");
+  
   return (
     <>
       <div className="bg-[#f5f1d8]">
@@ -19,7 +22,15 @@ export default function Home() {
               Helping students discover the right path for their future with
               expert guidance and proven results.
             </p>
-            <button className="mt-8 px-8 py-3 bg-[#d1b95c] text-black font-medium rounded-md hover:bg-[#c0a94d] transition">
+            <button
+              className="mt-8 px-8 py-3 bg-[#d1b95c] text-black font-medium rounded-md hover:bg-[#c0a94d] transition"
+              onClick={() => {
+                if (token) {
+                  window.location.href = "/sessions";
+                } else {
+                  window.location.href = "/signup";
+                }}}
+            >
               Book a Session
             </button>
           </div>

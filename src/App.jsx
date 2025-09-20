@@ -12,7 +12,7 @@ import Analytics from "./dashboard/analytics";
 import Reports from "./dashboard/reports";
 import ProtectedRoute from "./protectedroute";
 import Exam from "./dashboard/exam";
-import CouponRoute from './couponroute'
+import Sessions from "./dashboard/sessions";
 import Invalidtoken from "./dashboard/invalidtoken";
 function PublicLayout({ children }) {
   return (
@@ -58,6 +58,14 @@ function App() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/sessions"
+        element={
+          <ProtectedRoute>
+            <Sessions />
+          </ProtectedRoute>
+        }
+      />
       <Route path="/signin" element={<SignIn />} />
       <Route path="/signup" element={<SignUp />} />
 
@@ -81,7 +89,7 @@ function App() {
         path="/test/"
         element={
           // <CouponRoute>
-            <Exam />
+          <Exam />
           // </CouponRoute>
         }
       />
@@ -101,9 +109,7 @@ function App() {
           </PublicLayout>
         }
       />
-      <Route
-      path='invalid-token'
-      element={<Invalidtoken/>}/>
+      <Route path="invalid-token" element={<Invalidtoken />} />
       <Route path="/signin" element={<SignIn />} />
       <Route path="/signup" element={<SignUp />} />
     </Routes>
